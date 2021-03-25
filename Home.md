@@ -243,7 +243,7 @@ Adopted from the documentation of SHAPEIT, https://mathgen.stats.ox.ac.uk/geneti
 This is a default haplotype text file format used by IMPUTE2 to encode the haplotypes of the 1,000 Genomes Project. To describe it briefly, consider 4 unrelated individuals (Two white American CEU1 & CEU2, an English GBR1 & a Nigerian YRI1) for which haplotypes are available at 3 SNPs. The SNPs are located at positions 123, 456 and 789 and are donoted by SNP123, SNP456 & SNP789, respectively:
 
 |  Individuals  |  Haplotypes  |  SNP123 |  SNP456  |  SNP789  |
-| --- | --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: | :---: |
 |  CEU1  |  hap1  |  A  |  T  |  A  |
 |  CEU1  |  hap2  |  A  |  C  |  T  |
 |  CEU2  |  hap1  |  G  |  C  |  T  |
@@ -257,30 +257,28 @@ This is a default haplotype text file format used by IMPUTE2 to encode the haplo
 
 The SAMPLE file describes the individuals. The minimal SAMPLE file corresponding to the example dataset is:
 
-^ sample ^ population ^ group ^ sex |
-^ CEU1 | CEU | EUR | 1 |   
-^ CEU2 | CEU | EUR | 2 |   
-^ GBR1 | GBR | EUR | 2 |   
-^ YRI1 | YRI | AFR | 2 |
+| sample | population | group | sex |
+| :---: | :---: | :---: | :---: |
+| CEU1 | CEU | EUR | 1 |   
+| CEU2 | CEU | EUR | 2 |   
+| GBR1 | GBR | EUR | 2 |   
+| YRI1 | YRI | AFR | 2 |
 
 It is SPACE delimited. The first line is a header line that describe the content of the file. Then, each line corresponds to a single individual. The first four columns are:
 
   - Individual ID
-  - Group1 ID
-  - Group2 ID
+  - Population  
+  - Superpopulation
   - Sex (1 for male, 2 for female)
 
 SHAPEIT requires at least 4 columns in the SAMPLE file. Additional columns can be added but SHAPEIT will ignore them. This file should have N+1 lines and at least 4 columns where N is the number of individuals in the reference panel. Each individual must have unique IDs containing only alphanumeric characters. Each individual can have 2 associated group IDs for subsetting purpose.
-
-\\
-
 
 ## LEGEND file ##
 
 The LEGEND file describes the SNPs. The minimal LEGEND file corresponding to the example dataset is:
 
 |  id  |  position  |  ref  |  alt  |
-| --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: |
 |  SNP1  |  123  |  A  |  G  |
 |  SNP2  |  456  |  T  |  C  |
 |  SNP3  |  789  |  A  |  T  |
