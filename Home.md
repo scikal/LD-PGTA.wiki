@@ -3,7 +3,7 @@
 [Create a reference panel](#ref_panel) \
 [Build a table of observed bases at SNP positions](#obs_tab) \
 [Build a table of LLRs at genomic windows along a chromosome](#aneuploidy_test) \
-[Simulating sequences that manifest BPH and SPH scenarios](#simulate)
+[Simulating sequences that manifest BPH and SPH scenarios](#simulate) \
 [IMPUTE2 file format for haplotype reference panels](#IMPUTE2)
 
 # Sequence Alignment #
