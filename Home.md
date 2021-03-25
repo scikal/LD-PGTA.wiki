@@ -297,6 +297,7 @@ SHAPEIT requires at least 4 columns in the SAMPLE file. Additional columns can b
 
 The HAP file contains the haplotypes. The HAP file corresponding to the example dataset is:
 
+|---|---|---|---|---|---|---|---|
 |  0  |  0  |  1  |  0  |  0  |  0  |  1  |  1  |
 |  0  |  1  |  1  |  0  |  0  |  1  |  0  |  1  |
 |  0  |  1  |  1  |  0  |  1  |  1  |  1  |  1  |
