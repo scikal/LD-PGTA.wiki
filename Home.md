@@ -242,15 +242,16 @@ Adopted from the documentation of SHAPEIT, https://mathgen.stats.ox.ac.uk/geneti
 
 This is a default haplotype text file format used by IMPUTE2 to encode the haplotypes of the 1,000 Genomes Project. To describe it briefly, consider 4 unrelated individuals (Two white American CEU1 & CEU2, an English GBR1 & a Nigerian YRI1) for which haplotypes are available at 3 SNPs. The SNPs are located at positions 123, 456 and 789 and are donoted by SNP123, SNP456 & SNP789, respectively:
 
-^  Individuals  ^  Haplotypes  ^  SNP123  ^  SNP456  ^  SNP789  |
-^  CEU1  |  hap1  |  A  |  T  |  A  |
-^  CEU1  |  hap2  |  A  |  C  |  T  |
-^  CEU2  |  hap1  |  G  |  C  |  T  |
-^  CEU2  |  hap2  |  A  |  T  |  A  |
-^  GBR1  |  hap1  |  A  |  T  |  T  |
-^  GBR1  |  hap2  |  A  |  C  |  T  |
-^  YRI1  |  hap1  |  G  |  T  |  T  |
-^  YRI1  |  hap2  |  G  |  C  |  T  |
+|  Individuals  |  Haplotypes  |  SNP123 |  SNP456  |  SNP789  |
+| --- | --- | --- | --- | --- |
+|  CEU1  |  hap1  |  A  |  T  |  A  |
+|  CEU1  |  hap2  |  A  |  C  |  T  |
+|  CEU2  |  hap1  |  G  |  C  |  T  |
+|  CEU2  |  hap2  |  A  |  T  |  A  |
+|  GBR1  |  hap1  |  A  |  T  |  T  |
+|  GBR1  |  hap2  |  A  |  C  |  T  |
+|  YRI1  |  hap1  |  G  |  T  |  T  |
+|  YRI1  |  hap2  |  G  |  C  |  T  |
 
 ## SAMPLE file ##
 
