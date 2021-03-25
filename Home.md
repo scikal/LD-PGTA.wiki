@@ -279,7 +279,8 @@ SHAPEIT requires at least 4 columns in the SAMPLE file. Additional columns can b
 
 The LEGEND file describes the SNPs. The minimal LEGEND file corresponding to the example dataset is:
 
-^  id  ^  position  ^  ref  ^  alt  |
+|  id  |  position  |  ref  |  alt  |
+| --- | --- | --- | --- |
 |  SNP1  |  123  |  A  |  G  |
 |  SNP2  |  456  |  T  |  C  |
 |  SNP3  |  789  |  A  |  T  |
