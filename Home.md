@@ -1,17 +1,28 @@
 ## Table of Contents  
 
+#### Introduction
+[What is LD-PGTA?](#background)
+
 #### Tutorial
-[Sequence alignment](#seq_alignment) \
-[Construction of the reference panel](#ref_panel) \
-[Tabulation of allele observations at known SNPs](#obs_tab) \
-[Model comparison with log likelihood ratios](#aneuploidy_test)
+[Stage 1: Sequence alignment](#seq_alignment) \
+[Stage 2: Construction of the reference panel](#ref_panel) \
+[Stage 3: Tabulation of allele observations at known SNPs](#obs_tab) \
+[Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test)
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
 [Description of the IMPUTE2 format for reference panels](#IMPUTE2) \
 [Generating IMPUTE2 reference panels from a VCF file](#"VCF2IMPUTE")
 
-# Sequence alignment #
+# What is LD-PGTA? #
+<a name="background"/>
+
+Extra or missing chromosomes—a phenomenon termed aneuploidy—frequently arises during human meiosis and embryonic mitosis and is the leading cause of pregnancy loss, including in the context of *in vitro* fertilization (IVF). While meiotic aneuploidies affect all cells and are deleterious, mitotic errors generate mosaicism, which may be compatible with healthy live birth. Large-scale abnormalities such as triploidy and haploidy also contribute to adverse pregnancy outcomes, but remain hidden from standard sequencing-based approaches to preimplantation genetic testing (PGT-A). The ability to reliably distinguish meiotic and mitotic aneuploidies, as well as abnormalities in genome-wide ploidy may thus prove valuable for enhancing IVF outcomes. Here, we describe a statistical method for distinguishing these forms of aneuploidy based on analysis of low-coverage whole-genome sequencing data, which is the current standard in the field. Our approach overcomes the sparse nature of the data by leveraging allele frequencies and linkage disequilibrium (LD) measured in a population reference panel. The method, which we term LD-informed PGT-A (LD-PGTA), retains high accuracy down to coverage as low as 0.05x and at higher coverage can also distinguish between meiosis I and meiosis II errors based on signatures spanning the centromeres. LD-PGTA provides fundamental insight into the origins of human chromosome abnormalities, as well as a practical tool with the potential to improve genetic testing during IVF.
+
+**For more information:**
+> Daniel Ariad, Stephanie M. Yan, Andrea R. Victor, Frank L. Barnes, Christo G. Zouves, Manuel Viotti, Rajiv C. McCoy. “Haplotype-aware inference of human chromosome abnormalities” | [PNAS November 16, 2021 118 (46) e2109307118](https://doi.org/10.1073/pnas.2109307118) | [bioRxiv:10.1101/2021.05.18.444721](https://www.biorxiv.org/content/10.1101/2021.05.18.444721v3) | [The study is summarized in this poster](http://ariad.org/_media/research/posters/ld_pgta_poster.pdf) 
+
+# Stage 1: Sequence alignment #
 <a name="seq_alignment"/>
 
 ## Convert the sequence SRR6676163 from SRA to FASTQ ##
@@ -82,7 +93,7 @@ Next, we create an index from the BAM file with the samtools index subcommand:
 
 Source: http://bioinformatics-core-shared-training.github.io/cruk-bioinf-sschool/Day1/Sequence%20Alignment_July2015_ShamithSamarajiwa.pdf and http://genomeintelligence.org/?p=1486
 
-# Construction of the reference panel #
+# Stage 2: Construction of the reference panel #
 <a name="ref_panel"/>
 As described in our manuscript, LD-PGTA overcomes the sparse nature of low-coverage data by using information about allele frequencies and haplotype structure as measured in a population reference panel. Here we demonstrate the construction of such a reference panel using data from the 1000 Genomes Project.
 
@@ -121,7 +132,7 @@ In addition, the following flags are supported:
 | `--output-directory <PATH>` | _The directory in which the reference panel would be created._ |
 | `--force-module cyvcf2/bcftools/pysam`| _By deafult cyvcf2 module would be used. This allows to use pysam or bcftools instead._ |
 
-# Tabulation of allele observations at known SNPs #
+# Stage 3: Tabulation of allele observations at known SNPs #
 <a name="obs_tab"/>
 
 The script `MAKE_OBS_TAB.py` uses a BAM file, which is aligned and sorted, as well as an IMPUTE2 legend file.
@@ -145,7 +156,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 * In order to use the script, the Python module Pysam (v0.15.4) must be installed. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
 
-# Model comparison with log likelihood ratios #
+# Stage 4: Model comparison with log likelihood ratios #
 <a name="aneuploidy_test"/>
 
 The script `ANEUPLOIDY_TEST.py` builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR). BPH (Both Parental Homologs) describes to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog) describes the presence of two identical haplotypes, with an additional unmatched haplotype. Finally, the script analyzes the dictionary and reports summary statistics, including the mean LLR, the standard error, the number of informative genomic windows and the fraction of genomic windows with a negative LLR.
