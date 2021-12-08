@@ -160,7 +160,7 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 | --- | --- |
 |`--ancestral-makeup <STR> <FLOAT> ...` | _Assume a distant admixture with a certain ancestry proportion, e.g, EUR 0.8 EAS 0.1 SAS 0.1._ |
 | `--window-size <INT>` | _Specifies the size of the genomic window. The default value is 100 kbp. When given a zero-size genomic window, it adjusts the size of the window to include min-reads reads._ |
-| `--offset <INT>` _Shifts all the genomic windows by the requested base pairs. The default value is 0._
+| `--offset <INT>` | _Shifts all the genomic windows by the requested base pairs. The default value is 0._
 | `--min-reads <INT>` | _Takes into account only genomic windows with at least INT reads, admitting non-zero score. The minimal value is 3, while the default is 6._ |
 | `--max-reads <INT>` | _Selects up to INT reads from each genomic windows in each bootstrap sampling. The minimal value is 2, while the default value is 4._ |
 | `--min-HF <INT>`  | _Only haplotypes with a frequnecy between FLOAT and 1-FLOAT add to the score of a read. The default value is 0.05._ |
@@ -190,15 +190,13 @@ We demonstrate the script with the following arguments and flags:
 
 where the three first arguments are the filenames of observation tables created by MAKE_OBS_TAB for each haploid sequence. In addition, some of the following optional flags were used:
 
-`--depth <FLOAT>` _The average coverage for the whole chromosome.  Default value 0.01_
-
-`--read-length <INT>` _The number of base pairs (bp) sequenced from a DNA fragment. Default value 150._
-
-`--recombination-spots <LIST OF FLOATS>` _Relevant only for the BPH scenario. Introduces a transition between SPH and BPH along the chromosome. The location of the recombination spot is determined by a fraction, ranging between 0 to 1. Giving 0 and 1 as arguments means having the SPH and BPH senarios along the entire chromosome, respectively. In addition, giving a list of fractions, e.g. 0.2,0.4,0.6, would create a batch of simulations._
-
-`--scenarios <LIST OF STRINGS>` _The simulation supports four scenarios: monosomy/disomy/SPH/BPH. Giving a list of scenarios, e.g. SPH,BPH would create a batch of simulations._
-
-`--output-filename <FILENAME>` _The output filename. The default filename is a combination of three obs filenames._
+| Optional argument  | Description |
+| --- | --- |
+| `--depth <FLOAT>` | _The average coverage for the whole chromosome.  Default value 0.01_ |
+| `--read-length <INT>` | _The number of base pairs (bp) sequenced from a DNA fragment. Default value 150._ |
+| `--recombination-spots <LIST OF FLOATS>` | _Relevant only for the BPH scenario. Introduces a transition between SPH and BPH along the chromosome. The location of the recombination spot is determined by a fraction, ranging between 0 to 1. Giving 0 and 1 as arguments means having the SPH and BPH senarios along the entire chromosome, respectively. In addition, giving a list of fractions, e.g. 0.2,0.4,0.6, would create a batch of simulations._ |
+| `--scenarios <LIST OF STRINGS>` | _The simulation supports four scenarios: monosomy/disomy/SPH/BPH. Giving a list of scenarios, e.g. SPH,BPH would create a batch of simulations._ |
+| `--output-filename <FILENAME>` | _The output filename. The default filename is a combination of three obs filenames._ |
 
 ## Create haploid-like observation table using phased genotypes from VCF files.
 
