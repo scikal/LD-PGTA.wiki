@@ -116,7 +116,9 @@ where the first argument is the IMPUTE2 SAMPLE file. The second required argumen
 
 In addition, the following flags are supported:
 
-`--output-directory <PATH>` _The directory in which the reference panel would be created._
+| Optional argument  | Description |
+| --- | --- |
+| `--output-directory <PATH>` | _The directory in which the reference panel would be created._ |
 
 `--force-module cyvcf2/bcftools/pysam` _By deafult cyvcf2 module would be used. This allows to use pysam or bcftools instead._
 
