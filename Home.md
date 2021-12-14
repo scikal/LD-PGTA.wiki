@@ -7,7 +7,8 @@
 [Stage 1: Sequence alignment](#seq_alignment) \
 [Stage 2: Construction of the reference panel](#ref_panel) \
 [Stage 3: Tabulation of allele observations at known SNPs](#obs_tab) \
-[Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test)
+[Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test) \
+[Stage 5: Plot log-likelihood ratio vs. chromosomal position](#plot_llr)
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
@@ -186,6 +187,22 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 To further demonstrate and evaluate LD-PGTA and other methods, it can be useful to simulate trisomies (as well as other ploidy configurations) with various haplotype patterns. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
 
+# Stage 5: Plot log-likelihood ratios vs. chromosomal position. #
+<a name="plot_llr"/>
+
+The script `PLOT_PANEL.py` plots log-likelihood ratio vs. chromosomal position from a LLR file.
+
+As demonstration, we run the script with the following arguments and flags:
+
+`python3 PLOT_PANEL.py SRR6676163.LLR.p`,
+
+where the first argument is the filename of a pickle file created by ANEUPLOIDY_TEST, containing likelihoods to observese various
+aneuploidy landscapes.  In addition, the following flags are supported:
+
+| Optional argument  | Description |
+| --- | --- |
+| '--pairs'| _Plots the LLR between scenario A and scenario B along the chromosome, e.g BPH,SPH. In addition, giving a list of cases, e.g. \"BPH,SPH SPH,MONOSOMY\" would plot the LLR of each pair._|
+
 ## Creating mixtures of haploid sequences ##
 
 The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from an aneuploid cell, based on mixtures of haploid sequences. The simulation supports various aneuploidy configurations:
@@ -207,6 +224,7 @@ where the three first arguments are the filenames of observation tables created 
 | `--read-length <INT>` | _The number of base pairs (bp) sequenced from a DNA fragment. Default value 36._ |
 | `--scenarios <LIST OF STRINGS>` | _The simulation supports five scenarios: monosomy/disomy/SPH/BPH/transitions. Default scenario is disomy. Giving a list of scenarios, e.g. \"SPH BPH\" would create a batch of simulations._ |
 | `--output-filename <FILENAME>` | _The output filename. The default filename is a combination of three obs filenames._ |
+| `--compress <gz/bz2/unc>` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
 | `--transitions <STR,FLOAT,FLOAT,...,FLOAT,>` | _Relevant only for transitions scenario. Introduces transitions between SPH and BPH along the chromosome. The locations of the transition is determined by a fraction of chromosome length, ranging between 0 to 1. For example a BPH-SPH-BPH transition that equally divides the chromosomes is exressed as BPH,0.333,0.666 and, similarly, a SPH-BPH transition at the middle of the chromosome is expressed as SPH,0.5. In addition, giving a list of cases, e.g. \"SPH,0.2 SPH,0.4 SPH,0.6\" would create a batch of three simulations._ |
 |`--distant-admixture <FLOAT FLOAT>` | _Assume a distant admixture with a certain ancestry proportion, e.g, AFR 0.8 EUR 0.2. In addition, the order of observation tables that are given as arguments is important; Odd positions are associated with population 1, while even positions with population 2. For example, in order to simulate a SPH case the observation tables should be given as follows: \"python MIX_HAPLOIDS -s SPH HAPLOID1_AFR.obs.p HAPLOID2_EUR.obs.p HAPLOID3_AFR.obs.p HAPLOID4_EUR.obs.p\". When simulating SPH, the first two observation tables would be associated with the duplicated homolog._ |
 
