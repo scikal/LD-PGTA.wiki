@@ -164,7 +164,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 # Stage 4: Generating the statistical models #
 <a name="models"/>
 
-The script `BUILD_STATISTICAL_MODEL.py` generates a file that encodes efficiently all the statistical models for up to N reads.
+The script `MAKE_STATISTICAL_MODEL.py` generates a file that encodes efficiently all the statistical models for up to N reads.
 , which are required for the next step (running the script `ANEUPLOIDY_TEST.py`. The script builds statistical models for 4 scenarios, namely, BPH, SPH, disomy and monosomy, where BPH (Both Parental Homologs) correspond to the presence of three unmatched
 haplotypes, while SPH (Single Parental Homolog) correspond to chromosome gains involving identical homologs.
 
